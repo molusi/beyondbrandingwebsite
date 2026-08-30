@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Branding — Stronger Brands. Bigger Impact.</title>
+<meta name="description" content="Beyond Branding builds business websites, automation and professional branding for ambitious South African businesses. WhatsApp 075 459 8873.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0a1428;
+    --navy-900:#0f1e3a;
+    --navy-800:#16294f;
+    --navy-700:#1f3766;
+    --gold:#c9a24c;
+    --gold-light:#e6cd8f;
+    --gold-dark:#a9822f;
+    --cream:#f6efe1;
+    --paper:#fffcf6;
+    --ink:#1a2030;
+    --muted:#5c6274;
+    --line: rgba(15,30,58,0.12);
+    --shadow: 0 20px 50px -20px rgba(10,20,40,0.35);
+    --radius: 4px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.12;
+    margin:0;
+    color:var(--navy-900);
+    letter-spacing:-0.01em;
+  }
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{position:relative;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--gold-dark);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:2px;
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:0.02em;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--gold-dark));
+    color:var(--navy-950);
+  }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(169,130,47,0.55);}
+  .btn-outline{
+    background:transparent;
+    border-color:rgba(255,255,255,0.35);
+    color:#fff;
+  }
+  .btn-outline:hover{ background:rgba(255,255,255,0.1); transform:translateY(-2px);}
+  .btn-navy{
+    background:var(--navy-900);
+    color:#fff;
+  }
+  .btn-navy:hover{ background:var(--navy-800); transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-small{ padding:11px 20px; font-size:13px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,20,40,0.0);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:22px 0;
+  }
+  header.scrolled{
+    background:rgba(10,20,40,0.94);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px -18px rgba(0,0,0,0.6);
+    padding:12px 0;
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces', serif;
+    color:#fff;
+    font-size:20px;
+    font-weight:600;
+  }
+  .brand img{
+    height:42px; width:auto; border-radius:6px;
+    transition:height .3s ease;
+  }
+  header.scrolled .brand img{ height:34px; }
+  .brand .bname b{color:var(--gold-light); font-weight:600;}
+  .nav-links{
+    display:flex; align-items:center; gap:36px;
+    font-size:13.5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .nav-links a{
+    color:rgba(255,255,255,0.82);
+    position:relative;
+    padding:6px 0;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold-light);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{ color:#fff; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{display:flex; align-items:center; gap:18px;}
+  .burger{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;
+  }
+  .burger span{width:24px; height:2px; background:#fff; display:block;}
+  .mobile-panel{
+    display:none;
+    position:fixed; inset:0; z-index:99;
+    background:var(--navy-950);
+    padding:120px 32px 40px;
+    flex-direction:column;
+    gap:28px;
+  }
+  .mobile-panel.open{ display:flex; }
+  .mobile-panel a{
+    color:#fff; font-family:'Fraunces',serif; font-size:26px; font-weight:500;
+    border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:18px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(circle at 15% 20%, #16294f, #0a1428 65%);
+    padding:190px 0 120px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-10%; right:-10%; width:600px; height:600px;
+    background:radial-gradient(circle, rgba(201,162,76,0.18), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center; position:relative; z-index:2;
+  }
+  .hero-eyebrow{ color:var(--gold-light);}
+  .hero-eyebrow::before{ background:var(--gold-light);}
+  .hero h1{
+    color:#fff;
+    font-size:clamp(40px, 5vw, 64px);
+    margin-top:18px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold-light); font-weight:500;
+  }
+  .hero p.lead{
+    color:rgba(255,255,255,0.78);
+    font-size:18px;
+    max-width:520px;
+    margin:24px 0 36px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-visual{
+    position:relative;
+  }
+  .hero-visual .frame{
+    border:1px solid rgba(201,162,76,0.35);
+    padding:14px;
+    position:relative;
+  }
+  .hero-visual img{
+    width:100%; height:auto; display:block;
+  }
+  .hero-visual .frame::before{
+    content:""; position:absolute; top:-14px; left:-14px; right:14px; bottom:14px;
+    border:1px solid rgba(201,162,76,0.5); z-index:-1;
+  }
+  .arrow-tag{
+    position:absolute; bottom:-26px; left:-26px;
+    background:var(--paper); padding:16px 22px;
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces', serif; font-weight:600; color:var(--navy-900); font-size:15px;
+  }
+  .arrow-tag svg{ flex-shrink:0;}
+
+  .marquee-strip{
+    background:var(--navy-950);
+    border-top:1px solid rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    padding:20px 0;
+    overflow:hidden;
+    position:relative;
+  }
+  .marquee-track{
+    display:flex; gap:64px; white-space:nowrap;
+    animation:scroll-left 26s linear infinite;
+    width:max-content;
+  }
+  .marquee-track span{
+    font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    font-size:13px; color:rgba(255,255,255,0.55); display:flex; align-items:center; gap:16px;
+  }
+  .marquee-track span::after{ content:"✦"; color:var(--gold); font-size:11px;}
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{ font-size:clamp(30px,3.4vw,42px); margin-top:16px; }
+  .section-head p{ color:var(--muted); font-size:16.5px; margin-top:16px; max-width:560px;}
+  .section-pad{ padding:110px 0; }
+  .bg-paper{ background:var(--paper); }
+  .bg-navy{ background:var(--navy-950); color:#fff; }
+  .bg-navy h2, .bg-navy h3, .bg-navy h4{ color:#fff; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:72px; align-items:center;
+  }
+  .about-grid .frame{
+    border:1px solid var(--line); padding:12px; position:relative;
+  }
+  .about-grid .frame::after{
+    content:""; position:absolute; inset:-12px -12px 12px 12px; border:1px solid var(--gold); z-index:-1;
+  }
+  .quote-block{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--navy-900);
+    border-left:2px solid var(--gold);
+    padding-left:24px;
+    margin:28px 0;
+  }
+  .pillars-mini{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px;
+  }
+  .pillar-mini{
+    border-top:2px solid var(--gold);
+    padding-top:14px;
+  }
+  .pillar-mini h4{ font-size:16px; }
+  .pillar-mini p{ color:var(--muted); font-size:14px; margin:8px 0 0;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .service-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:40px 32px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:transparent;
+  }
+  .service-icon{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--navy-950);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:24px;
+  }
+  .service-card h3{ font-size:22px; margin-bottom:6px;}
+  .service-card .num{
+    font-family:'Fraunces', serif; font-size:13px; color:var(--gold-dark); font-weight:600; letter-spacing:0.08em;
+  }
+  .service-list{ margin-top:18px; display:flex; flex-direction:column; gap:10px;}
+  .service-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14.5px; color:var(--muted);
+  }
+  .service-list li svg{ flex-shrink:0; margin-top:4px;}
+
+  /* ---------- PRICING ---------- */
+  .pricing-table{
+    width:100%; border-collapse:collapse; margin-top:8px;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+  }
+  .pricing-table th{
+    text-align:left; font-family:'Manrope'; text-transform:uppercase; letter-spacing:0.1em;
+    font-size:12px; color:var(--gold-light); background:var(--navy-950);
+    padding:18px 28px;
+  }
+  .pricing-table td{
+    padding:20px 28px; border-bottom:1px solid var(--line); font-size:15.5px;
+  }
+  .pricing-table tr:last-child td{ border-bottom:none;}
+  .pricing-table td.price{
+    font-family:'Fraunces', serif; font-weight:600; color:var(--navy-900); font-size:17px; text-align:right;
+  }
+  .pricing-table td.item{ display:flex; align-items:center; gap:14px; }
+  .pill-icon{
+    width:34px; height:34px; border-radius:50%; background:var(--cream);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    color:var(--gold-dark); font-size:15px;
+  }
+
+  /* ---------- PACKAGES (CV) ---------- */
+  .packages-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:28px;
+  }
+  .package-card{
+    background:var(--navy-950);
+    color:#fff;
+    padding:44px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .package-card.featured{
+    background:linear-gradient(160deg, #16294f, #0a1428 75%);
+    border:1px solid var(--gold);
+  }
+  .package-card .tag{
+    position:absolute; top:22px; right:-38px;
+    background:var(--gold); color:var(--navy-950);
+    font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+    padding:6px 44px; transform:rotate(40deg);
+  }
+  .package-card h3{ color:#fff; font-size:22px;}
+  .package-card .price{
+    font-family:'Fraunces', serif; font-size:46px; color:var(--gold-light); margin:14px 0 22px; font-weight:600;
+  }
+  .package-card .price span{ font-size:15px; color:rgba(255,255,255,0.55); font-family:'Manrope'; font-weight:600;}
+  .package-card ul{ display:flex; flex-direction:column; gap:12px; margin-bottom:28px;}
+  .package-card ul li{ display:flex; gap:10px; font-size:14.5px; color:rgba(255,255,255,0.85); align-items:flex-start;}
+  .package-note{
+    margin-top:8px; padding:20px 26px; border:1px dashed rgba(201,162,76,0.5);
+    display:flex; align-items:center; gap:16px; font-size:14px; color:var(--muted);
+  }
+
+  /* ---------- CV TIPS ---------- */
+  .tips-wrap{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .tip-card{
+    background:var(--paper); border:1px solid var(--line);
+  }
+  .tip-media{ position:relative; height:220px; overflow:hidden;}
+  .tip-media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .tip-card:hover .tip-media img{ transform:scale(1.06);}
+  .tip-media .step{
+    position:absolute; top:16px; left:16px;
+    width:36px; height:36px; border-radius:50%;
+    background:var(--gold); color:var(--navy-950);
+    font-family:'Fraunces',serif; font-weight:700; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tip-body{ padding:26px 26px 30px;}
+  .tip-body h4{ font-size:19px; margin-bottom:10px;}
+  .tip-body p{ color:var(--muted); font-size:14.5px;}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--navy-950), var(--navy-800));
+    padding:70px 0;
+  }
+  .cta-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;
+  }
+  .cta-inner h3{ color:#fff; font-size:clamp(24px,3vw,32px); max-width:520px;}
+  .cta-inner p{ color:rgba(255,255,255,0.65); margin-top:10px; max-width:480px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px;
+  }
+  .contact-card{
+    background:var(--navy-950);
+    padding:16px;
+  }
+  .contact-methods{ display:flex; flex-direction:column; gap:16px; margin-top:32px;}
+  .contact-method{
+    display:flex; align-items:center; gap:18px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:20px 24px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .contact-method:hover{ transform:translateX(6px); box-shadow:var(--shadow);}
+  .contact-method .ic{
+    width:46px; height:46px; border-radius:50%; background:var(--navy-950); color:var(--gold-light);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-method b{ display:block; font-size:15.5px; color:var(--navy-900);}
+  .contact-method span{ display:block; font-size:13.5px; color:var(--muted); margin-top:2px;}
+  .hashtags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:32px;}
+  .hashtags span{
+    font-size:12.5px; color:var(--gold-dark); border:1px solid rgba(201,162,76,0.4); padding:6px 14px; border-radius:20px;
+  }
+
+  footer{
+    background:var(--navy-950); color:rgba(255,255,255,0.55);
+    padding:50px 0 30px; font-size:13.5px;
+  }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+    padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:24px;
+  }
+  .footer-brand{ display:flex; align-items:center; gap:12px; color:#fff; font-family:'Fraunces',serif; font-size:19px;}
+  .footer-brand img{ height:32px;}
+  .footer-links{ display:flex; gap:28px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; font-size:12px;}
+  .footer-links a:hover{ color:#fff;}
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{ opacity:1; transform:translateY(0);}
+
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero{ padding:150px 0 90px; }
+    .hero-visual{ order:-1; }
+    .about-grid{ grid-template-columns:1fr; gap:40px;}
+    .services-grid{ grid-template-columns:1fr;}
+    .packages-grid{ grid-template-columns:1fr;}
+    .tips-wrap{ grid-template-columns:1fr;}
+    .contact-grid{ grid-template-columns:1fr; gap:40px;}
+    .nav-links{ display:none;}
+    .nav-cta .btn-small{ display:none;}
+    .burger{ display:flex;}
+    .pillars-mini{ grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .container{ padding:0 20px;}
+    .pillars-mini{ grid-template-columns:1fr;}
+    .pricing-table td, .pricing-table th{ padding:14px 16px; font-size:13.5px;}
+    .arrow-tag{ left:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#home" class="brand">
+        <img src="images/logo.jpg" alt="Beyond Branding logo">
+        <span class="bname">Beyond <b>Branding</b></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cv-help">CV Help</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-gold btn-small" href="https://wa.me/27754598873" target="_blank" rel="noopener">WhatsApp Us</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#cv-help">CV Help</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-gold" href="https://wa.me/27754598873" target="_blank" rel="noopener" style="margin-top:10px; justify-content:center;">WhatsApp Us — 075 459 8873</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow hero-eyebrow">Websites · Automation · Branding</span>
+        <h1>Stronger Brands.<br>Bigger <em>Impact.</em></h1>
+        <p class="lead">Your business deserves more than just a social media page — it deserves a strong, professional digital presence. We build the websites, automation and branding that make your business look professional, work smarter, and stand out online.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#pricing">See Our Packages</a>
+          <a class="btn btn-outline" href="https://wa.me/27754598873" target="_blank" rel="noopener">WhatsApp Us — 075 459 8873</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="frame">
+          <img src="images/flatlay-automation.jpg" alt="Beyond Branding website and automation mockups on laptop and phone">
+        </div>
+        <div class="arrow-tag">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20L20 4M20 4H9M20 4V15" stroke="#c9a24c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Build. Automate. Grow.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Business Websites</span>
+    <span>Automation &amp; Email</span>
+    <span>Business Branding</span>
+    <span>Social Media Management</span>
+    <span>Career Development</span>
+    <span>Business Websites</span>
+    <span>Automation &amp; Email</span>
+    <span>Business Branding</span>
+    <span>Social Media Management</span>
+    <span>Career Development</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section-pad bg-paper" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="frame reveal">
+        <img src="images/hero-desk.jpg" alt="Professional CV and workspace styled by Beyond Branding">
+      </div>
+      <div>
+        <span class="eyebrow">Our Story</span>
+        <h2>Building careers.<br>Creating brands.<br><em style="font-style:italic; color:var(--gold-dark);">Unlocking opportunities.</em></h2>
+        <p class="quote-block">"A business's online presence shouldn't be an afterthought — it should be the thing that opens doors."</p>
+        <p style="color:var(--muted); max-width:520px;">Beyond Branding was built for small and growing South African businesses that are ready to move past a social media page and into a real digital presence — a proper website, automation that saves time, and branding that gets remembered.</p>
+        <div class="pillars-mini">
+          <div class="pillar-mini">
+            <h4>Our Mission</h4>
+            <p>To give ambitious businesses the digital tools that let them look professional and work smarter, from day one.</p>
+          </div>
+          <div class="pillar-mini">
+            <h4>Our Vision</h4>
+            <p>A future where every small business owner has a brand and website as strong as their ambition.</p>
+          </div>
+          <div class="pillar-mini">
+            <h4>How We Work</h4>
+            <p>Clear packages, honest pricing, and support that continues well after your site goes live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-pad bg-navy" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold-light);">What We Do</span>
+      <h2>Website, branding &amp; automation services</h2>
+      <p style="color:rgba(255,255,255,0.6);">Three pillars, one goal — a business that looks professional, runs smoother, and stands out online.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e6cd8f" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z" stroke="#e6cd8f" stroke-width="1.6"/></svg>
+        </div>
+        <span class="num">01</span>
+        <h3>Business Websites</h3>
+        <ul class="service-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One-page business websites</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Three-page business websites</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Website maintenance</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Additional development</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z" stroke="#e6cd8f" stroke-width="1.6"/><path d="M19.4 13a7.4 7.4 0 000-2l2-1.5-2-3.5-2.3.9a7.6 7.6 0 00-1.8-1l-.4-2.4h-4l-.4 2.4a7.6 7.6 0 00-1.8 1l-2.3-.9-2 3.5L6.4 11a7.4 7.4 0 000 2l-2 1.5 2 3.5 2.3-.9c.5.4 1.1.8 1.8 1l.4 2.4h4l.4-2.4c.7-.2 1.3-.6 1.8-1l2.3.9 2-3.5-2-1.5z" stroke="#e6cd8f" stroke-width="1.3"/></svg>
+        </div>
+        <span class="num">02</span>
+        <h3>Automation &amp; Email</h3>
+        <ul class="service-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic automation solutions</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Automation maintenance &amp; support</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional business email</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V10M12 19V5M20 19v-7" stroke="#e6cd8f" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <span class="num">03</span>
+        <h3>Branding &amp; Social Media</h3>
+        <ul class="service-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Business branding</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media page setup</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media management</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-pad bg-paper" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Investment</span>
+      <h2>Website &amp; automation pricing</h2>
+      <p>Straightforward packages so you know exactly what you're getting, and what it costs.</p>
+    </div>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>Service</th><th style="text-align:right;">Price</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item"><span class="pill-icon">🌐</span> One-Page Business Website</td>
+          <td class="price">From R3,500</td>
+        </tr>
+        <tr>
+          <td class="item"><span class="pill-icon">📑</span> Three-Page Business Website</td>
+          <td class="price">From R5,000</td>
+        </tr>
+        <tr>
+          <td class="item"><span class="pill-icon">⚙️</span> Website Maintenance</td>
+          <td class="price">From R400/month</td>
+        </tr>
+        <tr>
+          <td class="item"><span class="pill-icon">{ }</span> Additional Development</td>
+          <td class="price">R350/hour</td>
+        </tr>
+        <tr>
+          <td class="item"><span class="pill-icon">🔁</span> Basic Automation Solutions</td>
+          <td class="price">From R1,500</td>
+        </tr>
+        <tr>
+          <td class="item"><span class="pill-icon">🎧</span> Automation Maintenance &amp; Support</td>
+          <td class="price">From R500/month</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cta-inner" style="margin-top:36px;">
+      <p style="color:var(--muted); margin:0;">Not sure which package fits your business? Send us a message and we'll recommend the right one.</p>
+      <a class="btn btn-navy" href="https://wa.me/27754598873" target="_blank" rel="noopener">Get a Quote on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CV / CAREER PACKAGES -->
+<section class="section-pad bg-navy" id="cv-help">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold-light);">Career Development</span>
+      <h2>CV &amp; LinkedIn packages</h2>
+      <p style="color:rgba(255,255,255,0.6);">Beyond building brands, we help individuals stand out too — with ATS-friendly CVs that get noticed.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card reveal">
+        <h3>CV Package</h3>
+        <div class="price">R200</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ATS-friendly CV</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional redesign</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Word + PDF</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One revision</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/27754598873?text=Hi%2C%20I'd%20like%20the%20CV%20Package%20(R200)" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
+      </div>
+      <div class="package-card featured reveal">
+        <span class="tag">Most Popular</span>
+        <h3>CV + LinkedIn</h3>
+        <div class="price">R300</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ATS-friendly CV</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Word + PDF</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Full LinkedIn profile optimisation</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-top:2px;"><path d="M4 12l5 5L20 6" stroke="#c9a24c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One revision</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/27754598873?text=Hi%2C%20I'd%20like%20the%20CV%20%2B%20LinkedIn%20Package%20(R300)" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="package-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M12 21c4-3.5 7-6.5 7-10a7 7 0 10-14 0c0 3.5 3 6.5 7 10z" stroke="#c9a24c" stroke-width="1.6"/><circle cx="12" cy="11" r="2.4" stroke="#c9a24c" stroke-width="1.6"/></svg>
+      All packages include access to the Job Plug support group.
+    </div>
+  </div>
+</section>
+
+<!-- CV TIPS -->
+<section class="section-pad bg-paper">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Free Advice</span>
+      <h2>How to fix your CV</h2>
+      <p>Three quick wins we share with every client before we even redesign a single line.</p>
+    </div>
+    <div class="tips-wrap">
+      <div class="tip-card reveal">
+        <div class="tip-media">
+          <span class="step">1</span>
+          <img src="images/woman-cv.jpg" alt="Professional reviewing a clear, well-formatted CV">
+        </div>
+        <div class="tip-body">
+          <h4>Make it easy to read</h4>
+          <p>Use clear headings, keep your layout neat, and choose a simple, professional font.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-media">
+          <span class="step">2</span>
+          <img src="images/man-laptop.jpg" alt="Professional matching his CV to a job advert on a laptop">
+        </div>
+        <div class="tip-body">
+          <h4>Match the job</h4>
+          <p>Read the job advert carefully and highlight the skills and experience that fit the role. One CV does not fit every job.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-media">
+          <span class="step">3</span>
+          <img src="images/laptop-professional.jpg" alt="Beyond Branding professional CV template on a laptop screen">
+        </div>
+        <div class="tip-body">
+          <h4>Remove common mistakes</h4>
+          <p>Check your spelling, remove old information, and make sure your phone number and email are correct.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h3>Need help with your CV — or your business's whole online presence?</h3>
+        <p>Let Beyond Branding help you stand out, from a polished CV to a full business website.</p>
+      </div>
+      <a class="btn btn-gold" href="https://wa.me/27754598873?text=Hi%2C%20let%20me%20plug%20you%20-%20I'd%20like%20to%20find%20out%20more" target="_blank" rel="noopener">Let Me Plug You ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-pad bg-paper" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Ready to build your<br>digital presence?</h2>
+        <p style="color:var(--muted); max-width:440px; margin-top:16px;">Whether it's a website, automation, branding or a CV — reach out on WhatsApp for the fastest response.</p>
+
+        <div class="contact-methods">
+          <a class="contact-method" href="https://wa.me/27754598873" target="_blank" rel="noopener">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-14.7-4.4L4 21l5.6-1.3A8 8 0 0020 12z" stroke="#e6cd8f" stroke-width="1.6"/></svg>
+            </span>
+            <span>
+              <b>WhatsApp — 075 459 8873</b>
+              <span>Fastest way to reach us — click to chat</span>
+            </span>
+          </a>
+          <a class="contact-method" href="https://www.tiktok.com/@BeyondBranding" target="_blank" rel="noopener">
+            <span class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 3v10.7a3.3 3.3 0 11-2.6-3.2M14 3c.6 2.4 2.3 4 5 4.3" stroke="#e6cd8f" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span>
+              <b>TikTok — @BeyondBranding</b>
+              <span>CV tips, brand tips and behind the scenes</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="hashtags">
+          <span>#BeyondBranding</span>
+          <span>#BusinessBranding</span>
+          <span>#WebsiteDesign</span>
+          <span>#SocialMediaManagement</span>
+          <span>#BusinessAutomation</span>
+          <span>#SmallBusinessSouthAfrica</span>
+          <span>#EntrepreneurshipSA</span>
+        </div>
+      </div>
+
+      <div class="frame reveal" style="border:1px solid var(--line); padding:12px;">
+        <img src="images/mockup.jpg" alt="Beyond Branding website shown on laptop and phone mockups">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/logo.jpg" alt="Beyond Branding">
+        Beyond Branding
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cv-help">CV Help</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Building careers. Creating brands. Unlocking opportunities.</span>
+      <span>© 2026 Beyond Branding. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => panel.classList.toggle('open'));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => panel.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
